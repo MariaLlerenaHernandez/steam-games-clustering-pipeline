@@ -1,0 +1,26 @@
+{
+  "0": {
+    "name": "Lanzamientos grandes recientes con valoraci\u00f3n dividida",
+    "decision": "Revisar calidad y parches antes de invertir en publicidad: con 70 % de rese\u00f1as positivas y precio alto, un descuento temprano puede ayudar, pero conviene seguir la evoluci\u00f3n de las rese\u00f1as."
+  },
+  "1": {
+    "name": "Indies recientes bien valorados y poco conocidos",
+    "decision": "Candidatos a destacados y promoci\u00f3n de lanzamiento: tienen 90 % de rese\u00f1as positivas pero pocas rese\u00f1as, es decir, buena calidad con poca visibilidad. Mantener el precio y medir si la visibilidad convierte en ventas."
+  },
+  "2": {
+    "name": "Cl\u00e1sicos multiplataforma muy populares",
+    "decision": "Segmento de referencia y demanda estable: mantener el precio, usar descuentos puntuales y paquetes (bundles) para extender su vida comercial."
+  },
+  "3": {
+    "name": "\u00c9xitos consolidados de precio alto",
+    "decision": "T\u00edtulos con demanda probada que se venden caros y casi no se rebajan (solo 12,7 % en oferta): sostener el precio y limitar los descuentos a campa\u00f1as de temporada."
+  },
+  "4": {
+    "name": "Gratuitos populares (free-to-play)",
+    "decision": "El precio no aplica: la decisi\u00f3n es la monetizaci\u00f3n interna y la retenci\u00f3n de jugadores. La valoraci\u00f3n es m\u00e1s baja (mediana 74 %), por lo que conviene vigilar la comunidad."
+  },
+  "5": {
+    "name": "Cat\u00e1logo en liquidaci\u00f3n con descuento profundo",
+    "decision": "Segmento sensible a ofertas (100 % en descuento, mediana 72 %): \u00fatil para campa\u00f1as estacionales, bundles y para medir la elasticidad del precio. Ojo: el grupo depende del descuento del d\u00eda de captura."
+  }
+}

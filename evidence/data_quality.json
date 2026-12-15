@@ -1,0 +1,87 @@
+{
+  "built_at": "2026-12-15T01:29:38+00:00",
+  "raw_rows": 5940,
+  "runs": 4,
+  "invalid_appid_invalido": 0,
+  "invalid_titulo_faltante": 0,
+  "invalid_precio_faltante": 0,
+  "invalid_precio_fuera_rango": 0,
+  "invalid_descuento_fuera_rango": 0,
+  "invalid_resena_pct_fuera_rango": 0,
+  "invalid_resenas_negativas": 0,
+  "raw_invalid_rows": 0,
+  "dup_same_run": 0,
+  "snapshots_valid": 5940,
+  "repeated_captures_same_game": 4451,
+  "games_unique_valid": 1489,
+  "games_model_ready": 1476,
+  "missing": {
+    "release_date": 0,
+    "review_pct": 13,
+    "review_count": 13,
+    "price_usd": 0,
+    "platforms": 0
+  },
+  "describe": {
+    "price_usd": {
+      "count": 1489.0,
+      "mean": 15.177,
+      "std": 15.554,
+      "min": 0.0,
+      "25%": 4.59,
+      "50%": 9.99,
+      "75%": 19.99,
+      "max": 69.99
+    },
+    "discount_pct": {
+      "count": 1489.0,
+      "mean": 15.394,
+      "std": 26.209,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 25.0,
+      "max": 91.0
+    },
+    "review_pct": {
+      "count": 1476.0,
+      "mean": 84.597,
+      "std": 11.69,
+      "min": 17.0,
+      "25%": 79.0,
+      "50%": 87.0,
+      "75%": 94.0,
+      "max": 100.0
+    },
+    "review_count": {
+      "count": 1476.0,
+      "mean": 29256.862,
+      "std": 96425.526,
+      "min": 15.0,
+      "25%": 1772.0,
+      "50%": 7869.0,
+      "75%": 24303.25,
+      "max": 2660044.0
+    },
+    "age_years": {
+      "count": 1489.0,
+      "mean": 3.727,
+      "std": 4.236,
+      "min": -0.37,
+      "25%": 0.36,
+      "50%": 2.12,
+      "75%": 5.84,
+      "max": 26.12
+    },
+    "n_platforms": {
+      "count": 1489.0,
+      "mean": 1.384,
+      "std": 0.667,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 1.0,
+      "75%": 2.0,
+      "max": 3.0
+    }
+  }
+}

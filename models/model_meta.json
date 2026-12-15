@@ -1,0 +1,221 @@
+{
+  "trained_at": "2026-12-15T01:41:48+00:00",
+  "algorithm": "StandardScaler + KMeans (scikit-learn)",
+  "random_state": 42,
+  "features": [
+    "log_price",
+    "discount_pct",
+    "review_pct",
+    "log_reviews",
+    "age_years",
+    "n_platforms"
+  ],
+  "n_train": 1476,
+  "k": 6,
+  "silhouette": 0.24526524590663432,
+  "davies_bouldin": 1.2015491128741267,
+  "stability_ari": [
+    0.9944443978665964,
+    0.981686651929349,
+    0.9967704960294205
+  ],
+  "k_search": [
+    {
+      "k": 2,
+      "inertia": 7159.276967665955,
+      "silhouette": 0.2189678045781778,
+      "davies_bouldin": 1.90879278525918
+    },
+    {
+      "k": 3,
+      "inertia": 6109.238914352472,
+      "silhouette": 0.21911125685180194,
+      "davies_bouldin": 1.6150871265832842
+    },
+    {
+      "k": 4,
+      "inertia": 5209.393031071899,
+      "silhouette": 0.2452284869724633,
+      "davies_bouldin": 1.4007785597311464
+    },
+    {
+      "k": 5,
+      "inertia": 4492.358265712207,
+      "silhouette": 0.24467356757230102,
+      "davies_bouldin": 1.2979194278548063
+    },
+    {
+      "k": 6,
+      "inertia": 4010.068655535686,
+      "silhouette": 0.24526524590663432,
+      "davies_bouldin": 1.2015491128741267
+    },
+    {
+      "k": 7,
+      "inertia": 3619.1422575808147,
+      "silhouette": 0.24662776410748197,
+      "davies_bouldin": 1.1784160792467648
+    },
+    {
+      "k": 8,
+      "inertia": 3377.117592868407,
+      "silhouette": 0.2272151985330457,
+      "davies_bouldin": 1.2026306600039658
+    }
+  ],
+  "global_median": {
+    "price_usd": 9.99,
+    "discount_pct": 0.0,
+    "review_pct": 87.0,
+    "review_count": 7869.0,
+    "age_years": 2.165,
+    "n_platforms": 1.0
+  },
+  "clusters": [
+    {
+      "cluster": 0,
+      "name": "Lanzamientos grandes recientes con valoración dividida",
+      "decision": "Revisar calidad y parches antes de invertir en publicidad: con 70 % de reseñas positivas y precio alto, un descuento temprano puede ayudar, pero conviene seguir la evolución de las reseñas.",
+      "n": 160,
+      "share_pct": 10.8,
+      "median": {
+        "price_usd": 25.99,
+        "discount_pct": 0.0,
+        "review_pct": 70.0,
+        "review_count": 3554.5,
+        "age_years": 1.045,
+        "n_platforms": 1.0
+      },
+      "pct_free": 0.0,
+      "pct_on_sale": 30.0,
+      "examples": [
+        "Battlefield™ 6",
+        "Battlefield™ 2042",
+        "Monster Hunter Wilds",
+        "Starfield",
+        "STAR WARS Jedi: Survivor™"
+      ]
+    },
+    {
+      "cluster": 1,
+      "name": "Indies recientes bien valorados y poco conocidos",
+      "decision": "Candidatos a destacados y promoción de lanzamiento: tienen 90 % de reseñas positivas pero pocas reseñas, es decir, buena calidad con poca visibilidad. Mantener el precio y medir si la visibilidad convierte en ventas.",
+      "n": 431,
+      "share_pct": 29.2,
+      "median": {
+        "price_usd": 7.99,
+        "discount_pct": 0.0,
+        "review_pct": 90.0,
+        "review_count": 1332.0,
+        "age_years": 0.18,
+        "n_platforms": 1.0
+      },
+      "pct_free": 0.9,
+      "pct_on_sale": 33.4,
+      "examples": [
+        "Fields of Mistria",
+        "Dressmaker",
+        "BALL x PIT",
+        "Gamble With Your Friends",
+        "9 Kings"
+      ]
+    },
+    {
+      "cluster": 2,
+      "name": "Clásicos multiplataforma muy populares",
+      "decision": "Segmento de referencia y demanda estable: mantener el precio, usar descuentos puntuales y paquetes (bundles) para extender su vida comercial.",
+      "n": 176,
+      "share_pct": 11.9,
+      "median": {
+        "price_usd": 9.99,
+        "discount_pct": 0.0,
+        "review_pct": 94.0,
+        "review_count": 29879.0,
+        "age_years": 8.16,
+        "n_platforms": 3.0
+      },
+      "pct_free": 5.1,
+      "pct_on_sale": 19.9,
+      "examples": [
+        "Counter-Strike 2",
+        "Dota 2",
+        "Team Fortress 2",
+        "Terraria",
+        "Garry's Mod"
+      ]
+    },
+    {
+      "cluster": 3,
+      "name": "Éxitos consolidados de precio alto",
+      "decision": "Títulos con demanda probada que se venden caros y casi no se rebajan (solo 12,7 % en oferta): sostener el precio y limitar los descuentos a campañas de temporada.",
+      "n": 355,
+      "share_pct": 24.1,
+      "median": {
+        "price_usd": 22.99,
+        "discount_pct": 0.0,
+        "review_pct": 89.0,
+        "review_count": 19516.0,
+        "age_years": 4.01,
+        "n_platforms": 1.0
+      },
+      "pct_free": 0.0,
+      "pct_on_sale": 12.7,
+      "examples": [
+        "Tom Clancy's Rainbow Six Siege",
+        "HELLDIVERS™ 2",
+        "Baldur's Gate 3",
+        "ELDEN RING",
+        "Cyberpunk 2077"
+      ]
+    },
+    {
+      "cluster": 4,
+      "name": "Gratuitos populares (free-to-play)",
+      "decision": "El precio no aplica: la decisión es la monetización interna y la retención de jugadores. La valoración es más baja (mediana 74 %), por lo que conviene vigilar la comunidad.",
+      "n": 149,
+      "share_pct": 10.1,
+      "median": {
+        "price_usd": 0.0,
+        "discount_pct": 0.0,
+        "review_pct": 74.0,
+        "review_count": 10009.0,
+        "age_years": 3.35,
+        "n_platforms": 1.0
+      },
+      "pct_free": 98.7,
+      "pct_on_sale": 0.0,
+      "examples": [
+        "Apex Legends™",
+        "Destiny 2",
+        "Marvel Rivals",
+        "Warframe",
+        "Call of Duty®"
+      ]
+    },
+    {
+      "cluster": 5,
+      "name": "Catálogo en liquidación con descuento profundo",
+      "decision": "Segmento sensible a ofertas (100 % en descuento, mediana 72 %): útil para campañas estacionales, bundles y para medir la elasticidad del precio. Ojo: el grupo depende del descuento del día de captura.",
+      "n": 205,
+      "share_pct": 13.9,
+      "median": {
+        "price_usd": 5.24,
+        "discount_pct": 72.0,
+        "review_pct": 87.0,
+        "review_count": 11268.0,
+        "age_years": 4.36,
+        "n_platforms": 1.0
+      },
+      "pct_free": 0.0,
+      "pct_on_sale": 100.0,
+      "examples": [
+        "Red Dead Redemption 2",
+        "Dead by Daylight",
+        "No Man's Sky",
+        "Deep Rock Galactic",
+        "R.E.P.O."
+      ]
+    }
+  ],
+  "data_snapshot": "2026-12-15T01:29:35+00:00"
+}

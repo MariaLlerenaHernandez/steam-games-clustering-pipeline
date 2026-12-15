@@ -1,0 +1,8 @@
+Prueba ejecutada: 2026-12-14T20:42:11
+Archivo de modelo: C:\Users\ASUS TUF A16\Documents\Proyectos_VSC\steam-bi-grupo08\steam-bi\models\kmeans_pipeline.joblib
+GET /health -> {"status": "ok", "model": "StandardScaler + KMeans (scikit-learn)", "k": 6, "trained_at": "2026-12-15T01:41:48+00:00", "n_train": 1476, "silhouette": 0.245}
+POST /assign-cluster {"price_usd": 59.99, "discount_pct": 0, "review_pct": 90, "review_count": 150000, "release_year": 2023, "n_platforms": 1} -> grupo 3 (Éxitos consolidados de precio alto), distancia 1.447
+POST /assign-cluster {"price_usd": 0, "discount_pct": 0, "review_pct": 75, "review_count": 40000, "release_year": 2019, "n_platforms": 1} -> grupo 4 (Gratuitos populares (free-to-play)), distancia 1.19
+POST /assign-cluster {"price_usd": 9.99, "discount_pct": 60, "review_pct": 95, "review_count": 1200, "release_year": 2016, "n_platforms": 3} -> grupo 2 (Clásicos multiplataforma muy populares), distancia 2.736
+POST /assign-cluster {"price_usd": 14.99, "discount_pct": 0, "review_pct": 55, "review_count": 80, "release_year": 2026, "n_platforms": 1} -> grupo 0 (Lanzamientos grandes recientes con valoración dividida), distancia 2.412
+Entrada inválida (precio negativo) -> HTTP 422 (validación correcta)

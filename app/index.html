@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segmentador de juegos Steam · Grupo 08</title>
+<style>
+  :root { --ink:#1b2430; --muted:#5b6675; --line:#d9dee5; --accent:#1f6feb; --bg:#f6f7f9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius: 10px; padding: 20px; }
+  label { display:block; font-size:.85rem; color:var(--muted); margin: 10px 0 4px; }
+  input, select { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:6px; font-size:1rem; }
+  button { margin-top:16px; width:100%; padding:11px; border:0; border-radius:6px; background:var(--accent); color:#fff; font-size:1rem; cursor:pointer; }
+  .tag { display:inline-block; font-size:.75rem; padding:2px 8px; border-radius:99px; background:#eef3fd; color:var(--accent); }
+  .big { font-size:1.35rem; font-weight:600; margin:8px 0; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; margin-top:10px; }
+  td { padding:5px 0; border-bottom:1px solid var(--line); }
+  td:last-child { text-align:right; font-variant-numeric: tabular-nums; }
+  .muted { color:var(--muted); font-size:.85rem; }
+  .err { color:#b42318; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Segmentador de juegos de Steam</h1>
+  <p class="sub">Ingrese las características de un juego y el modelo K-Means guardado le asigna un segmento de mercado.
+    <span id="status" class="muted"></span></p>
+  <div class="grid">
+    <form class="card" id="f">
+      <label>Precio final (USD)</label><input name="price_usd" type="number" step="0.01" min="0" value="19.99" required>
+      <label>Descuento vigente (%)</label><input name="discount_pct" type="number" min="0" max="100" value="0">
+      <label>Reseñas positivas (%)</label><input name="review_pct" type="number" min="0" max="100" value="88" required>
+      <label>Número de reseñas</label><input name="review_count" type="number" min="0" value="2500" required>
+      <label>Año de lanzamiento</label><input name="release_year" type="number" min="1990" value="2022" required>
+      <label>Plataformas</label>
+      <select name="n_platforms"><option value="1">1 (Windows)</option><option value="2">2</option><option value="3">3 (Win, Mac, Linux)</option></select>
+      <button type="submit">Asignar segmento</button>
+    </form>
+    <section class="card" id="out"><p class="muted">El resultado aparecerá aquí.</p></section>
+  </div>
+</main>
+<script>
+const fmt = (k, v) => k === 'price_usd' ? '$' + v.toFixed(2)
+  : k === 'review_count' ? Math.round(v).toLocaleString('es')
+  : k.endsWith('pct') ? v.toFixed(0) + '%' : k === 'age_years' ? v.toFixed(1) + ' años' : v;
+const LABEL = {price_usd:'Precio mediano', discount_pct:'Descuento mediano', review_pct:'% positivas mediano',
+  review_count:'Reseñas medianas', age_years:'Antigüedad mediana', n_platforms:'Plataformas'};
+
+fetch('/health').then(r => r.json()).then(h => {
+  document.getElementById('status').textContent =
+    `Modelo: ${h.model}, k=${h.k}, entrenado con ${h.n_train} juegos (${h.trained_at.slice(0,10)}).`;
+});
+
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const body = Object.fromEntries([...new FormData(e.target)].map(([k, v]) => [k, Number(v)]));
+  const out = document.getElementById('out');
+  out.innerHTML = '<p class="muted">Consultando el backend…</p>';
+  try {
+    const r = await fetch('/assign-cluster', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    const d = await r.json();
+    if (!r.ok) throw new Error(JSON.stringify(d.detail));
+    const rows = Object.entries(d.profile_median).map(([k, v]) => `<tr><td>${LABEL[k]}</td><td>${fmt(k, v)}</td></tr>`).join('');
+    out.innerHTML = `<span class="tag">Grupo ${d.cluster}</span>
+      <div class="big">${d.name}</div>
+      ${d.decision ? `<p>${d.decision}</p>` : ''}
+      <table>${rows}</table>
+      <p class="muted">Juegos parecidos: ${d.examples.slice(0,3).join(' · ')}</p>
+      <p class="muted">Distancia al centro: ${d.distance}. Segundo grupo más cercano: ${d.second_closest.name} (${d.second_closest.distance}).</p>`;
+  } catch (err) { out.innerHTML = `<p class="err">Error: ${err.message}</p>`; }
+});
+</script>
+</body>
+</html>
